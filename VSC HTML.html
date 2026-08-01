@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <meta
+    name="description"
+    content="CampusFlow helps school and urban communities report issues and find useful facilities."
+  />
+  <meta name="theme-color" content="#2563eb" />
+  <title>CampusFlow</title>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --text: #172033;
+      --muted: #64748b;
+      --surface: #ffffff;
+      --background: #f4f7fb;
+      --border: #dce3ed;
+      --shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--background);
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.28);
+      outline-offset: 2px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+      padding: 12px max(20px, calc((100vw - 1180px) / 2));
+      color: white;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb 55%, #0ea5e9);
+      box-shadow: 0 6px 22px rgba(37, 99, 235, 0.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 1.4rem;
+    }
+
+    .brand h1,
+    .brand p {
+      margin: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+    }
+
+    .brand p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.78rem;
+    }
+
+    .header-button {
+      min-height: 42px;
+      padding: 9px 14px;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      font-weight: 700;
+    }
+
+    .header-button:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 28px auto 100px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .progress-card,
+    .panel,
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: clamp(24px, 5vw, 48px);
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 95% 10%, #bfdbfe 0, transparent 35%),
+        linear-gradient(145deg, #ffffff, #f4f9ff);
+    }
+
+    .hero-copy::after {
+      position: absolute;
+      right: -45px;
+      bottom: -65px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.08);
+      content: "";
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin: 0 0 14px;
+      padding: 6px 10px;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      background: var(--primary-soft);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      letter-spacing: -0.055em;
+      line-height: 1.02;
+    }
+
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 650px;
+      margin: 18px 0 25px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .danger-button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      color: white;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+    }
+
+    .primary-button:hover {
+      background: var(--primary-dark);
+    }
+
+    .secondary-button {
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: white;
+    }
+
+    .secondary-button:hover {
+      background: #f8fafc;
+    }
+
+    .danger-button {
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      background: white;
+    }
+
+    .danger-button:hover {
+      background: var(--danger-soft);
+    }
+
+    .progress-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px;
+      color: white;
+      border: none;
+      background: linear-gradient(145deg, #172554, #1e3a8a);
+    }
+
+    .progress-card h3 {
+      margin: 0 0 5px;
+      font-size: 1.35rem;
+    }
+
+    .progress-card p {
+      margin: 0;
+      color: #bfdbfe;
+    }
+
+    .ring {
+      display: grid;
+      width: 175px;
+      height: 175px;
+      margin: 24px auto;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        radial-gradient(closest-side, #1e3a8a 76%, transparent 77% 99%),
+        conic-gradient(#60a5fa var(--progress), rgba(255, 255, 255, 0.14) 0);
+    }
+
+    .ring strong {
+      display: block;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .ring span {
+      display: block;
+      color: #bfdbfe;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .stat-card {
+      padding: 20px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 1.9rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(290px, 0.8fr);
+      gap: 22px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .panel-heading h2,
+    .panel-heading p {
+      margin: 0;
+    }
+
+    .panel-heading h2 {
+      font-size: 1.25rem;
+    }
+
+    .panel-heading p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) 155px 155px;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: white;
+    }
+
+    input,
+    select {
+      min-height: 44px;
+      padding: 9px 12px;
+    }
+
+    textarea {
+      min-height: 105px;
+      padding: 11px 12px;
+      resize: vertical;
+    }
+
+    .report-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .report {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      gap: 13px;
+      align-items: start;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .report-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 13px;
+      background: #eff6ff;
+      font-size: 1.35rem;
+    }
+
+    .report h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .report-description {
+      margin: 5px 0 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .report-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.77rem;
+    }
+
+    .tag,
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag {
+      color: #475569;
+      background: #f1f5f9;
+    }
+
+    .status-open {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .status-progress {
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .status-resolved {
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .report-actions {
+      display: grid;
+      gap: 7px;
+      min-width: 112px;
+    }
+
+    .small-button {
+      min-height: 34px;
+      padding: 6px 9px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      font-size: 0.78rem;
+      font-weight: 750;
+    }
+
+    .small-button:hover {
+      background: #f8fafc;
+    }
+
+    .side-column {
+      display: grid;
+      align-content: start;
+      gap: 22px;
+    }
+
+    .announcement {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .announcement:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .announcement time {
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .announcement h3 {
+      margin: 4px 0;
+      font-size: 0.95rem;
+    }
+
+    .announcement p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .facility {
+      padding: 13px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .facility span {
+      display: block;
+      font-size: 1.45rem;
+    }
+
+    .facility strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.8rem;
+    }
+
+    .facility small {
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 42px 15px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    dialog {
+      width: min(620px, calc(100% - 24px));
+      max-height: calc(100vh - 30px);
+      padding: 0;
+      overflow: auto;
+      border: 0;
+      border-radius: 20px;
+      box-shadow: 0 30px 90px rgba(15, 23, 42, 0.35);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dialog-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .close-button {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: var(--muted);
+      border: 0;
+      border-radius: 50%;
+      background: #f1f5f9;
+      font-size: 1.25rem;
+    }
+
+    form {
+      padding: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 21px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      max-width: min(370px, calc(100% - 40px));
+      padding: 13px 17px;
+      color: white;
+      border-radius: 12px;
+      background: #172033;
+      box-shadow: var(--shadow);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 180ms ease;
+    }
+
+    .toast.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 880px) {
+      .hero,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .brand p {
+        display: none;
+      }
+
+      main {
+        width: min(100% - 20px, 1180px);
+        margin-top: 12px;
+      }
+
+      .hero-copy,
+      .progress-card,
+      .panel {
+        padding: 18px;
+        border-radius: 15px;
+      }
+
+      .filters,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full {
+        grid-column: auto;
+      }
+
+      .report {
+        grid-template-columns: 42px minmax(0, 1fr);
+      }
+
+      .report-icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .report-actions {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .panel-heading {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🏙️</div>
+      <div>
+        <h1>CampusFlow</h1>
+        <p>Better shared spaces, one report at a time</p>
+      </div>
+    </div>
+
+    <button id="headerReportButton" class="header-button" type="button">
+      + Report issue
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Community improvement hub</p>
+        <h2 id="hero-title">Make your school or neighborhood work better.</h2>
+        <p>
+          Report maintenance and safety issues, monitor their progress, find
+          nearby facilities, and keep up with community announcements.
+        </p>
+
+        <div class="button-row">
+          <button id="heroReportButton" class="primary-button" type="button">
+            Report a problem
+          </button>
+          <button id="browseButton" class="secondary-button" type="button">
+            Browse community reports
+          </button>
+        </div>
+      </div>
+
+      <aside class="progress-card" aria-label="Resolution progress">
+        <h3>Community progress</h3>
+        <p>Resolved reports across the current board</p>
+
+        <div
+          id="progressRing"
+          class="ring"
+          style="--progress: 0%"
+          role="img"
+          aria-label="0 percent of reports resolved"
+        >
+          <div>
+            <strong id="resolutionPercent">0%</strong>
+            <span>resolved</span>
+          </div>
+        </div>
+
+        <p id="progressMessage">Add the first report to begin tracking progress.</p>
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="Report statistics">
+      <article class="stat-card">
+        <span>Total reports</span>
+        <strong id="totalStat">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Open</span>
+        <strong id="openStat">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>In progress</span>
+        <strong id="progressStat">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Resolved</span>
+        <strong id="resolvedStat">0</strong>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <section id="reportsPanel" class="panel" aria-labelledby="reports-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="reports-title">Community reports</h2>
+            <p>Review issues and acknowledge those that affect you.</p>
+          </div>
+
+          <button id="clearButton" class="danger-button" type="button">
+            Reset demo
+          </button>
+        </div>
+
+        <div class="filters">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search reports or locations"
+            aria-label="Search reports"
+          />
+
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option value="Safety">Safety</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Accessibility">Accessibility</option>
+            <option value="Cleanliness">Cleanliness</option>
+            <option value="Transport">Transport</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+
+        <div id="reportList" class="report-list" aria-live="polite"></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel" aria-labelledby="announcements-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="announcements-title">Announcements</h2>
+              <p>Updates that can affect your day.</p>
+            </div>
+          </div>
+
+          <article class="announcement">
+            <time>MONDAY</time>
+            <h3>Library study area extended hours</h3>
+            <p>The second floor will remain open until 9:00 PM this week.</p>
+          </article>
+
+          <
